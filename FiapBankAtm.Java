@@ -103,14 +103,53 @@ public class FiapBankAtm {
             // Fase C – Operações Bancárias
             switch (opcaoMenu) {
 
-                // Opção 1 – Consultar Saldo
                 case 1:
                     System.out.println("\n--- Consulta de Saldo ---");
                     System.out.printf("Seu saldo atual é: R$ %.2f%n", saldo);
                     break;
 
-                // TODO: Opção 2 - Depósito
-                // TODO: Opção 3 - Saque
+                // Opção 2 – Fazer Depósito
+                case 2:
+                    System.out.println("\n--- Depósito ---");
+                    System.out.print("Informe o valor do depósito: R$ ");
+                    double valorDeposito;
+                    try {
+                        valorDeposito = Double.parseDouble(scanner.nextLine().trim().replace(",", "."));
+                    } catch (NumberFormatException e) {
+                        System.out.println("Valor inválido! Por favor, informe um número válido.");
+                        break;
+                    }
+                    if (valorDeposito <= 0) {
+                        System.out.println("Valor inválido! O valor do depósito deve ser maior que zero.");
+                    } else {
+                        saldo += valorDeposito;
+                        System.out.printf("Depósito de R$ %.2f realizado com sucesso!%n", valorDeposito);
+                        System.out.printf("Novo saldo: R$ %.2f%n", saldo);
+                    }
+                    break;
+
+                // Opção 3 – Fazer Saque
+                case 3:
+                    System.out.println("\n--- Saque ---");
+                    System.out.print("Informe o valor do saque: R$ ");
+                    double valorSaque;
+                    try {
+                        valorSaque = Double.parseDouble(scanner.nextLine().trim().replace(",", "."));
+                    } catch (NumberFormatException e) {
+                        System.out.println("Valor inválido! Por favor, informe um número válido.");
+                        break;
+                    }
+                    if (valorSaque <= 0) {
+                        System.out.println("Valor inválido! O valor do saque deve ser maior que zero.");
+                    } else if (valorSaque > saldo) {
+                        System.out.printf("Saldo insuficiente! Seu saldo atual é: R$ %.2f%n", saldo);
+                    } else {
+                        saldo -= valorSaque;
+                        System.out.printf("Saque de R$ %.2f realizado com sucesso!%n", valorSaque);
+                        System.out.printf("Novo saldo: R$ %.2f%n", saldo);
+                    }
+                    break;
+
                 // TODO: Opção 4 - Sair
 
                 default:
