@@ -46,7 +46,35 @@ public class FiapBankAtm {
             }
         }
 
-        // TODO: A.3 - Autenticação
+        // A.3 – Autenticação com no máximo 3 tentativas
+        System.out.println("\n--- Autenticação ---");
+        int tentativasLogin = 0;
+        int maximoTentativas = 3;
+        boolean autenticado = false;
+
+        while (tentativasLogin < maximoTentativas) {
+            System.out.print("Digite sua senha: ");
+            String senhaInformada = scanner.nextLine();
+            tentativasLogin++;
+
+            if (senhaInformada.equals(senhaForte)) {
+                autenticado = true;
+                System.out.println("Autenticação realizada com sucesso!");
+                break;
+            } else {
+                int tentativasRestantes = maximoTentativas - tentativasLogin;
+                if (tentativasRestantes > 0) {
+                    System.out.println("Senha incorreta! Você tem mais " + tentativasRestantes + " tentativa(s).");
+                }
+            }
+        }
+
+        if (!autenticado) {
+            System.out.println("\nACESSO BLOQUEADO");
+            scanner.close();
+            System.exit(0);
+        }
+
         // TODO: Fase B - Menu Principal
         // TODO: Fase C - Operações Bancárias
 
