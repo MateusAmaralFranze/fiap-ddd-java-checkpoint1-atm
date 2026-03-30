@@ -75,8 +75,49 @@ public class FiapBankAtm {
             System.exit(0);
         }
 
-        // TODO: Fase B - Menu Principal
-        // TODO: Fase C - Operações Bancárias
+        // Fase B – Menu Principal
+        double saldo = 0.0;
+        boolean executando = true;
+
+        System.out.println("\n============================================");
+        System.out.println("   FIAP Bank - Painel do Cliente            ");
+        System.out.println("   Bem-vindo(a), " + primeiroNome + "!");
+        System.out.println("============================================");
+
+        while (executando) {
+            System.out.println("\n--- Menu Principal ---");
+            System.out.println("[ 1 ] Consultar Saldo");
+            System.out.println("[ 2 ] Fazer Depósito");
+            System.out.println("[ 3 ] Fazer Saque");
+            System.out.println("[ 4 ] Sair");
+            System.out.print("Escolha uma opção: ");
+
+            int opcaoMenu;
+            try {
+                opcaoMenu = Integer.parseInt(scanner.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Opção inválida! Por favor, digite um número entre 1 e 4.");
+                continue;
+            }
+
+            // Fase C – Operações Bancárias
+            switch (opcaoMenu) {
+
+                // Opção 1 – Consultar Saldo
+                case 1:
+                    System.out.println("\n--- Consulta de Saldo ---");
+                    System.out.printf("Seu saldo atual é: R$ %.2f%n", saldo);
+                    break;
+
+                // TODO: Opção 2 - Depósito
+                // TODO: Opção 3 - Saque
+                // TODO: Opção 4 - Sair
+
+                default:
+                    System.out.println("Opção inválida! Por favor, escolha uma opção entre 1 e 4.");
+                    break;
+            }
+        }
 
         scanner.close();
     }
