@@ -18,7 +18,34 @@ public class FiapBankAtm {
         String primeiroNome = nomeCompleto.split(" ")[0];
         System.out.println("\nOlá, " + primeiroNome + "! Vamos configurar seu acesso.");
 
-        // TODO: A.2 - Cadastro de senha forte
+        // A.2 – Cadastro de senha forte em loop
+        String regexSenhaForte = "^(?=.*[0-9])(?=.*[A-Z])(?=.*[!@#$%^&*()\\-_+=?><]).{8,}$";
+        String senhaForte = "";
+
+        System.out.println("\n--- Cadastro de Senha ---");
+        System.out.println("Sua senha deve conter:");
+        System.out.println("  - Pelo menos 8 caracteres");
+        System.out.println("  - Pelo menos 1 letra maiúscula");
+        System.out.println("  - Pelo menos 1 número");
+        System.out.println("  - Pelo menos 1 caractere especial: !@#$%^&*()-_+=?><");
+
+        while (true) {
+            System.out.print("\nCadastre sua senha: ");
+            String senhaDigitada = scanner.nextLine();
+
+            if (senhaDigitada.matches(regexSenhaForte)) {
+                senhaForte = senhaDigitada;
+                System.out.println("Senha cadastrada com sucesso!");
+                break;
+            } else {
+                System.out.println("Senha inválida! Certifique-se de que ela possui:");
+                System.out.println("  - Pelo menos 8 caracteres");
+                System.out.println("  - Pelo menos 1 letra maiúscula (A-Z)");
+                System.out.println("  - Pelo menos 1 número (0-9)");
+                System.out.println("  - Pelo menos 1 caractere especial (!@#$%^&*()-_+=?><)");
+            }
+        }
+
         // TODO: A.3 - Autenticação
         // TODO: Fase B - Menu Principal
         // TODO: Fase C - Operações Bancárias
