@@ -6,7 +6,9 @@ public class FiapBankAtm {
 
         Scanner scanner = new Scanner(System.in);
 
+        // =============================================
         // Fase A – Cadastro e Autenticação
+        // =============================================
 
         // A.1 – Solicitar nome completo e extrair primeiro nome
         System.out.println("============================================");
@@ -75,7 +77,10 @@ public class FiapBankAtm {
             System.exit(0);
         }
 
+        // =============================================
         // Fase B – Menu Principal
+        // =============================================
+
         double saldo = 0.0;
         boolean executando = true;
 
@@ -93,6 +98,7 @@ public class FiapBankAtm {
             System.out.print("Escolha uma opção: ");
 
             int opcaoMenu;
+
             try {
                 opcaoMenu = Integer.parseInt(scanner.nextLine().trim());
             } catch (NumberFormatException e) {
@@ -100,9 +106,13 @@ public class FiapBankAtm {
                 continue;
             }
 
+            // =============================================
             // Fase C – Operações Bancárias
+            // =============================================
+
             switch (opcaoMenu) {
 
+                // Opção 1 – Consultar Saldo
                 case 1:
                     System.out.println("\n--- Consulta de Saldo ---");
                     System.out.printf("Seu saldo atual é: R$ %.2f%n", saldo);
@@ -113,12 +123,14 @@ public class FiapBankAtm {
                     System.out.println("\n--- Depósito ---");
                     System.out.print("Informe o valor do depósito: R$ ");
                     double valorDeposito;
+
                     try {
                         valorDeposito = Double.parseDouble(scanner.nextLine().trim().replace(",", "."));
                     } catch (NumberFormatException e) {
                         System.out.println("Valor inválido! Por favor, informe um número válido.");
                         break;
                     }
+
                     if (valorDeposito <= 0) {
                         System.out.println("Valor inválido! O valor do depósito deve ser maior que zero.");
                     } else {
@@ -133,12 +145,14 @@ public class FiapBankAtm {
                     System.out.println("\n--- Saque ---");
                     System.out.print("Informe o valor do saque: R$ ");
                     double valorSaque;
+
                     try {
                         valorSaque = Double.parseDouble(scanner.nextLine().trim().replace(",", "."));
                     } catch (NumberFormatException e) {
                         System.out.println("Valor inválido! Por favor, informe um número válido.");
                         break;
                     }
+
                     if (valorSaque <= 0) {
                         System.out.println("Valor inválido! O valor do saque deve ser maior que zero.");
                     } else if (valorSaque > saldo) {
@@ -150,14 +164,21 @@ public class FiapBankAtm {
                     }
                     break;
 
-                // TODO: Opção 4 - Sair
+                // Opção 4 – Sair
+                case 4:
+                    executando = false;
+                    System.out.println("\nO FIAP Bank agradece sua preferência!");
+                    System.out.println("============================================");
+                    break;
 
+                // Opção inválida
                 default:
                     System.out.println("Opção inválida! Por favor, escolha uma opção entre 1 e 4.");
                     break;
             }
         }
 
+        // Fechar o Scanner ao final
         scanner.close();
     }
 }
